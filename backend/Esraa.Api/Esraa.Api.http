@@ -1,0 +1,241 @@
+@Esraa.Api_HostAddress = http://localhost:5101
+
+GET {{Esraa.Api_HostAddress}}/api/ping
+Accept: application/json
+
+###
+
+GET {{Esraa.Api_HostAddress}}/api/status
+Accept: application/json
+
+###
+
+GET {{Esraa.Api_HostAddress}}/api/articles
+Accept: application/json
+
+###
+
+GET {{Esraa.Api_HostAddress}}/api/posts?page=1&pageSize=10
+Accept: application/json
+
+###
+
+GET {{Esraa.Api_HostAddress}}/api/posts/1
+Accept: application/json
+
+###
+
+GET {{Esraa.Api_HostAddress}}/api/posts/user/1
+Accept: application/json
+
+###
+
+GET {{Esraa.Api_HostAddress}}/api/posts/search?term=net
+Accept: application/json
+
+###
+
+GET {{Esraa.Api_HostAddress}}/api/posts/count
+Accept: application/json
+
+###
+
+POST {{Esraa.Api_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "ahmed_dev",
+  "email": "ahmed@example.com",
+  "password": "SecurePassword123!",
+  "bio": "Backend developer"
+}
+
+###
+
+GET {{Esraa.Api_HostAddress}}/api/users/1
+Accept: application/json
+
+###
+
+POST {{Esraa.Api_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "ahmed_dev",
+  "password": "SecurePassword123!"
+}
+
+###
+
+@token = paste_the_token_from_login_here
+
+GET {{Esraa.Api_HostAddress}}/api/auth/me
+Authorization: Bearer {{token}}
+
+###
+
+POST {{Esraa.Api_HostAddress}}/api/posts
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "content": "Written by the logged-in user"
+}
+
+###
+
+PUT {{Esraa.Api_HostAddress}}/api/posts/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "content": "Edited by the owner"
+}
+
+###
+
+GET {{Esraa.Api_HostAddress}}/api/posts/my-posts
+Authorization: Bearer {{token}}
+
+###
+
+DELETE {{Esraa.Api_HostAddress}}/api/posts/1
+Authorization: Bearer {{token}}
+
+###
+
+GET {{Esraa.Api_HostAddress}}/api/users/me
+Authorization: Bearer {{token}}
+
+###
+
+GET {{Esraa.Api_HostAddress}}/api/users/claims
+Authorization: Bearer {{token}}
+
+###
+
+PUT {{Esraa.Api_HostAddress}}/api/users/me/bio
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "bio": "Backend developer learning ASP.NET Core"
+}
+
+###
+
+###
+
+POST {{Esraa.Api_HostAddress}}/api/posts/1/like
+Authorization: Bearer {{token}}
+
+###
+
+DELETE {{Esraa.Api_HostAddress}}/api/posts/1/like
+Authorization: Bearer {{token}}
+
+###
+
+GET {{Esraa.Api_HostAddress}}/api/posts/1/comments
+Accept: application/json
+
+###
+
+POST {{Esraa.Api_HostAddress}}/api/posts/1/comments
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "content": "Nice post!"
+}
+
+###
+
+DELETE {{Esraa.Api_HostAddress}}/api/posts/1/comments/1
+Authorization: Bearer {{token}}
+
+###
+
+POST {{Esraa.Api_HostAddress}}/api/users/2/follow
+Authorization: Bearer {{token}}
+
+###
+
+DELETE {{Esraa.Api_HostAddress}}/api/users/2/follow
+Authorization: Bearer {{token}}
+
+###
+
+GET {{Esraa.Api_HostAddress}}/api/users/2/follow-stats
+Accept: application/json
+
+###
+
+GET {{Esraa.Api_HostAddress}}/api/feed?page=1&pageSize=10
+Accept: application/json
+
+###
+
+GET {{Esraa.Api_HostAddress}}/api/feed?page=1&pageSize=10
+Authorization: Bearer {{token}}
+
+###
+
+GET {{Esraa.Api_HostAddress}}/api/feed/following?page=1&pageSize=10
+Authorization: Bearer {{token}}
+
+
+###
+
+GET {{Esraa.Api_HostAddress}}/api/tags/trending
+
+###
+
+GET {{Esraa.Api_HostAddress}}/api/tags/dotnet/posts
+
+###
+
+GET {{Esraa.Api_HostAddress}}/api/notifications
+Authorization: Bearer {{token}}
+
+###
+
+GET {{Esraa.Api_HostAddress}}/api/notifications/unread-count
+Authorization: Bearer {{token}}
+
+###
+
+POST {{Esraa.Api_HostAddress}}/api/notifications/read-all
+Authorization: Bearer {{token}}
+
+###
+
+POST {{Esraa.Api_HostAddress}}/api/posts/1/bookmark
+Authorization: Bearer {{token}}
+
+###
+
+GET {{Esraa.Api_HostAddress}}/api/bookmarks
+Authorization: Bearer {{token}}
+
+###
+
+GET {{Esraa.Api_HostAddress}}/api/users/1/followers
+
+###
+
+GET {{Esraa.Api_HostAddress}}/api/users/suggestions
+Authorization: Bearer {{token}}
+
+###
+
+POST {{Esraa.Api_HostAddress}}/api/auth/change-password
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "currentPassword": "SecurePassword123!", "newPassword": "NewSecurePass456!" }
+
+###
+
+POST {{Esraa.Api_HostAddress}}/api/admin/users/2/ban
+Authorization: Bearer {{admin_token}}
